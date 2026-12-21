@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <title>Crumb — Campus Canteen</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Crumb home">
+        <span class="brand-mark" aria-hidden="true">c</span>
+        <span>crumb<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#menu">Order food</a>
+        <a href="#playground">JS playground</a>
+      </nav>
+      <a class="header-cart" href="#your-order">
+        <span aria-hidden="true">🛍️</span>
+        <span>Your bag</span>
+        <span class="cart-count" id="header-cart-count">0</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> GOOD FOOD, RIGHT ON CAMPUS</div>
+          <h1 id="hero-title">A little joy<br>between <span>classes.</span></h1>
+          <p>Freshly made favorites from your campus kitchen. Order ahead, skip the line, get back to your day.</p>
+          <a class="button button-dark hero-button" href="#menu">Find your lunch <span aria-hidden="true">↘</span></a>
+          <div class="hero-meta"><span class="avatar-stack" aria-hidden="true"><i>👩🏽</i><i>👨🏻</i><i>👩🏾</i></span><span>Loved by <strong>2,400+</strong> hungry students</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a delicious lunch bowl">
+          <div class="art-sun"></div>
+          <div class="art-note note-top">made fresh <span>✳</span></div>
+          <div class="art-plate"><span class="plate-food">🥗</span></div>
+          <div class="art-leaf leaf-one">✳</div>
+          <div class="art-leaf leaf-two">✦</div>
+          <div class="art-note note-bottom"><span>★</span> lunch, sorted</div>
+          <div class="art-sparkle sparkle-one">✦</div>
+          <div class="art-sparkle sparkle-two">·</div>
+        </div>
+      </section>
+
+      <section class="menu-section section-wrap" id="menu" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">THE GOOD STUFF</div>
+            <h2 id="menu-title">On the menu <span class="heading-sparkle">✳</span></h2>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="menu-search" type="search" placeholder="Find something tasty" aria-label="Search menu">
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+        <div class="menu-toolbar">
+          <div class="category-list" role="group" aria-label="Filter menu by category">
+            <button class="category-chip selected" type="button" data-category="All">Everything <span>8</span></button>
+            <button class="category-chip" type="button" data-category="Mains">Mains</button>
+            <button class="category-chip" type="button" data-category="Bowls">Bowls</button>
+            <button class="category-chip" type="button" data-category="Sides">Sides</button>
+            <button class="category-chip" type="button" data-category="Drinks">Drinks</button>
+          </div>
+          <span class="pickup-note"><span class="pickup-dot"></span> Pickup in <strong>10–15 min</strong></span>
+        </div>
+        <div class="shop-layout">
+          <div>
+            <div class="food-grid" id="food-grid" aria-live="polite"></div>
+            <p class="empty-menu hidden" id="empty-menu">No dishes match that search. Try another bite.</p>
+          </div>
+          <aside class="order-card" id="your-order" aria-labelledby="order-title">
+            <div class="order-card-heading">
+              <div><div class="eyebrow">JUST FOR YOU</div><h3 id="order-title">Your order <span aria-hidden="true">🥡</span></h3></div>
+              <span class="order-count" id="order-count">0 items</span>
+            </div>
+            <div class="cart-lines" id="cart-lines">
+              <div class="cart-empty">
+                <span class="empty-bag" aria-hidden="true">🛍️</span>
+                <strong>Your bag is taking a break</strong>
+                <span>Add something delicious to get started.</span>
+              </div>
+            </div>
+            <form class="promo-form" id="promo-form">
+              <label for="promo-code">Got a little discount?</label>
+              <div class="promo-input-row">
+                <input id="promo-code" type="text" placeholder="Try CAMPUS10" autocomplete="off">
+                <button type="submit" class="button button-outline" id="promo-button">Apply</button>
+              </div>
+              <p class="promo-feedback" id="promo-feedback" aria-live="polite">Use CAMPUS10 for 10% off.</p>
+            </form>
+            <div class="bill-lines" aria-live="polite">
+              <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+              <div><span>Student discount</span><strong class="discount-value" id="discount">−$0.00</strong></div>
+              <div><span>Campus tax <small>5%</small></span><strong id="tax">$0.00</strong></div>
+              <div class="bill-total"><span>Total</span><strong id="total">$0.00</strong></div>
+            </div>
+            <button class="button button-green checkout-button" id="checkout-button" type="button" disabled>Place my order <span aria-hidden="true">→</span></button>
+            <p class="secure-note"><span aria-hidden="true">♡</span> Made with care at the Campus Kitchen</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="playground-section" id="playground" aria-labelledby="playground-title">
+        <div class="section-wrap">
+          <div class="playground-heading">
+            <div>
+              <div class="eyebrow">LEARN BY DOING</div>
+              <h2 id="playground-title">Your JavaScript<br><span>tasting menu.</span></h2>
+            </div>
+            <p>Every interaction in this canteen is powered by JavaScript. Pick a concept, press its button, and see the code come to life.</p>
+          </div>
+          <div class="concept-grid">
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-yellow">01</span><span class="concept-tag">FOUNDATIONS</span></div>
+              <h3>Variables & constants</h3>
+              <p>Store a name in a <code>const</code>, then update a <code>let</code>.</p>
+              <button type="button" class="demo-button" data-demo="variables">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-variables" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-pink">02</span><span class="concept-tag">FOUNDATIONS</span></div>
+              <h3>Data types</h3>
+              <p>Strings, numbers, booleans, arrays, and objects each have a type.</p>
+              <button type="button" class="demo-button" data-demo="types">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-types" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-blue">03</span><span class="concept-tag">MATH</span></div>
+              <h3>Operators</h3>
+              <p>Combine quantities with arithmetic and comparison operators.</p>
+              <button type="button" class="demo-button" data-demo="operators">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-operators" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-green">04</span><span class="concept-tag">DECISIONS</span></div>
+              <h3>Conditionals</h3>
+              <p>Use <code>if / else</code> to decide if an order earns free delivery.</p>
+              <button type="button" class="demo-button" data-demo="conditionals">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-conditionals" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-lilac">05</span><span class="concept-tag">REPETITION</span></div>
+              <h3>Loops</h3>
+              <p>A <code>for...of</code> loop visits each item in a lunch order.</p>
+              <button type="button" class="demo-button" data-demo="loops">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-loops" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-orange">06</span><span class="concept-tag">REUSABLE CODE</span></div>
+              <h3>Functions</h3>
+              <p>Pass a price into a function to calculate a student discount.</p>
+              <button type="button" class="demo-button" data-demo="functions">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-functions" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-blue">07</span><span class="concept-tag">COLLECTIONS</span></div>
+              <h3>Arrays & methods</h3>
+              <p>Use <code>filter()</code> and <code>map()</code> to find plant-based picks.</p>
+              <button type="button" class="demo-button" data-demo="arrays">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-arrays" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-pink">08</span><span class="concept-tag">STRUCTURE</span></div>
+              <h3>Objects</h3>
+              <p>Keep related details together in one menu-item object.</p>
+              <button type="button" class="demo-button" data-demo="objects">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-objects" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-green">09</span><span class="concept-tag">THE PAGE</span></div>
+              <h3>DOM manipulation</h3>
+              <p>JavaScript can update page content and styles in real time.</p>
+              <button type="button" class="demo-button" data-demo="dom">Run example <span>↗</span></button>
+              <output class="demo-output" id="demo-dom" aria-live="polite">Your result will appear here.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-yellow">10</span><span class="concept-tag">INTERACTION</span></div>
+              <h3>Events</h3>
+              <p>Clicking this button triggers a click event listener.</p>
+              <button type="button" class="demo-button" data-demo="events">Count a click <span>↗</span></button>
+              <output class="demo-output" id="demo-events" aria-live="polite">0 clicks so far.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-lilac">11</span><span class="concept-tag">REMEMBERING</span></div>
+              <h3>Local storage</h3>
+              <p>Save a small note in your browser, then read it back.</p>
+              <button type="button" class="demo-button" data-demo="storage">Save & read note <span>↗</span></button>
+              <output class="demo-output" id="demo-storage" aria-live="polite">Nothing saved yet.</output>
+            </article>
+            <article class="concept-card">
+              <div class="concept-top"><span class="concept-icon icon-orange">12</span><span class="concept-tag">ASYNC CODE</span></div>
+              <h3>Promises & async</h3>
+              <p>Simulate waiting for the kitchen to confirm your order.</p>
+              <button type="button" class="demo-button" data-demo="async">Ask the kitchen <span>↗</span></button>
+              <output class="demo-output" id="demo-async" aria-live="polite">The kitchen is ready when you are.</output>
+            </article>
+          </div>
+          <div class="playground-foot"><span aria-hidden="true">✳</span> Keep experimenting — the best way to learn is to play.</div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">c</span><span>crumb<span class="brand-period">.</span></span></a><span>Good food. Good days. © 2026 Crumb Campus Kitchen.</span><a href="#menu">Back to the menu ↑</a></footer>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
